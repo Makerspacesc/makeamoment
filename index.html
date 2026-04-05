@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Makerspace PWG — Responsive</title>
+
+  <!-- Falls du eine Project Page nutzt, setze base href auf "/REPO-NAME/". Entferne oder passe an falls nötig. -->
+  <!-- <base href="/smartschool-/" /> -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#f6f9ff; --bg-2:#eef5ff;
+      --blue-100:#dbe9ff; --blue-300:#7ea6ff; --blue-600:#234a8a;
+      --accent:#1e6fe6; --text:#0f1724; --muted:#6b7280;
+      --radius:12px; --max-width:1100px; --gap:16px;
+    }
+
+    /* Reset & Grund */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+      color:var(--text); background:linear-gradient(180deg,var(--bg-1),#fff 50%);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45; scroll-behavior:smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 16px;}
+
+    /* Header / Nav (mobile-first) */
+    header{position:sticky;top:0;z-index:120;background:rgba(255,255,255,0.95);border-bottom:1px solid rgba(35,74,138,0.06);backdrop-filter:blur(6px)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:.6rem}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--blue-100),var(--blue-300));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+    .brand h1{font-size:1rem;margin:0}
+    .brand p{margin:0;font-size:.78rem;color:var(--muted)}
+
+    /* Desktop nav shown by default on wide screens; mobile uses hamburger */
+    .nav{display:none}
+    .hamburger{display:inline-flex;align-items:center;gap:.5rem;border:0;background:transparent;padding:.4rem;border-radius:8px;cursor:pointer}
+    .hamburger .bar{width:22px;height:2px;background:var(--blue-600);border-radius:2px;display:block}
+    .mobile-drawer{position:fixed;inset:0;display:none;z-index:140;background:rgba(6,12,30,0.45);backdrop-filter:blur(4px);padding:20px}
+    .mobile-panel{background:#fff;border-radius:14px;padding:18px;max-width:420px;margin-left:auto;box-shadow:0 20px 60px rgba(2,6,23,0.2)}
+    .mobile-panel a{display:block;padding:12px 10px;border-radius:10px;color:var(--blue-600);text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{padding:56px 0 28px}
+    .hero-card{background:linear-gradient(180deg,#fff,var(--bg-2));border-radius:14px;padding:18px;border:1px solid rgba(35,74,138,0.04);display:flex;flex-direction:column;gap:12px}
+    .kicker{font-weight:700;color:var(--blue-600);font-size:.95rem}
+    .hero-title{font-size:1.6rem;margin:6px 0 0;line-height:1.05;font-weight:800}
+    .hero-sub{font-size:1rem;color:var(--muted);font-style:italic;margin:0}
+    .hero-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:8px}
+
+    /* Sections */
+    section.rubrik{padding:48px 0;scroll-margin-top:88px}
+    .section-inner{display:block;gap:12px}
+    .card-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .card{background:#fff;border-radius:12px;padding:14px;border-left:6px solid var(--blue-600);box-shadow:0 8px 24px rgba(15,23,36,0.04)}
+    .lead{font-size:1rem;font-weight:600}
+    .muted{color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media (prefers-reduced-motion: reduce){ .reveal{transition:none} }
+
+    /* Footer */
+    footer{padding:20px 0;color:var(--muted);text-align:center;font-size:.95rem}
+
+    /* Fullscreen modal (mobile-friendly) */
+    .modal-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,12,30,0.75);z-index:220;padding:12px}
+    .modal-overlay.visible{display:flex}
+    .modal-content{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+    .modal-img{width:100%;height:100%;max-width:1200px;max-height:1200px;object-fit:contain;border-radius:10px;box-shadow:0 30px 80px rgba(2,6,23,0.6);background:#fff;padding:6px}
+    .modal-close{position:fixed;top:14px;right:14px;background:rgba(255,255,255,0.95);border:0;border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer;z-index:230}
+    .modal-caption{position:fixed;left:16px;bottom:16px;color:#fff;font-size:1rem;background:linear-gradient(90deg,rgba(0,0,0,0.35),transparent);padding:8px 12px;border-radius:8px;z-index:230}
+
+    /* Orientation-specific tweaks */
+    @media (orientation:landscape) and (max-height:700px){
+      .hero{padding:36px 0 18px}
+      .hero-title{font-size:1.9rem}
+      section.rubrik{padding:36px 0}
+    }
+
+    /* Larger screens */
+    @media(min-width:900px){
+      .wrap{padding:0 24px}
+      .nav{display:flex;gap:8px;align-items:center}
+      .hamburger{display:none}
+      .hero-card{flex-direction:row;align-items:center;padding:28px}
+      .hero-title{font-size:2.6rem}
+      .card-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+      .section-inner{display:grid;grid-template-columns:1fr 360px;gap:20px}
+      .modal-img{max-width:calc(100% - 160px);max-height:calc(100% - 160px)}
+    }
+
+    /* Accessibility focus styles */
+    a:focus, button:focus { outline:3px solid rgba(30,111,230,0.18); outline-offset:3px; border-radius:8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap header-inner" role="banner" aria-label="Hauptnavigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">MS</div>
+        <div>
+          <h1>Makerspace PWG</h1>
+          <p class="small">Kreativ. Technisch. Gemeinsam.</p>
+        </div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="nav" role="navigation" aria-label="Sektionen">
+        <a class="nav-link" data-target="start" href="#start">Start</a>
+        <a class="nav-link" data-target="about" href="#about">Über uns</a>
+        <a class="nav-link" data-target="angebote" href="#angebote">Angebote</a>
+        <a class="nav-link" data-target="oeffnungszeiten" href="#oeffnungszeiten">Öffnungszeiten</a>
+        <a class="nav-link" data-target="kontakt" href="#kontakt">Kontakt</a>
+        <a class="cta" href="#kontakt">Kontakt</a>
+      </nav>
+
+      <!-- Hamburger for mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar" style="margin-top:4px"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-panel" role="menu" aria-label="Mobile Navigation">
+      <a href="#start" data-target="start">Start</a>
+      <a href="#about" data-target="about">Über uns</a>
+      <a href="#angebote" data-target="angebote">Angebote</a>
+      <a href="#oeffnungszeiten" data-target="oeffnungszeiten">Öffnungszeiten</a>
+      <a href="#kontakt" data-target="kontakt">Kontakt</a>
+      <button id="drawerClose" style="margin-top:12px;padding:10px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer">Schließen</button>
+    </div>
+  </div>
+
+  <main class="wrap" id="maincontent">
+    <!-- HERO -->
+    <section id="start" class="rubrik" aria-labelledby="start-title">
+      <div class="hero-card reveal">
+        <div>
+          <div class="kicker">Willkommen</div>
+          <h2 id="start-title" class="hero-title">Makerspace PWG — Raum für Ideen und Technik</h2>
+          <p class="hero-sub italic">Ein Ort, an dem Schülerinnen und Schüler mit Werkzeugen, Elektronik und Software experimentieren.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#angebote">Angebote ansehen</a>
+            <a class="nav-link" href="#about">Mehr erfahren</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜBER UNS -->
+    <section id="about" class="rubrik" aria-labelledby="about-title">
+      <div class="section-inner">
+        <div>
+          <h2 id="about-title">Über den Makerspace</h2>
+          <p class="lead italic">Unsere Mission ist es, Neugier zu wecken und technische Kompetenzen praktisch zu vermitteln.</p>
+
+          <div class="card-grid" style="margin-top:12px">
+            <article class="card reveal">
+              <h3>Vision</h3>
+              <p>Ein offener Raum, in dem Ideen wachsen.</p>
+            </article>
+
+            <article class="card reveal">
+              <h3>Team</h3>
+              <p>Lehrkräfte und engagierte Schüler*innen begleiten Workshops.</p>
+            </article>
+
+            <article class="card reveal">
+              <h3>Ausstattung</h3>
+              <p>3D-Drucker, Laser, Holzwerkstatt, Elektronik-Arbeitsplätze.</p>
+            </article>
+          </div>
+
+          <!-- Neue Untersektion: Organisation -->
+          <div style="margin-top:16px" class="card reveal" aria-labelledby="org-title">
+            <h3 id="org-title">Organisation</h3>
+            <p class="muted" style="margin:6px 0 8px">Weitere Informationen zur Organisation und Projektseite:</p>
+            <p style="margin:0">
+              <a href="https://makerspacesc.github.io/smartschool-/" target="_blank" rel="noopener noreferrer" style="color:var(--blue-600);font-weight:700;text-decoration:underline">
+                makerspacesc.github.io/smartschool-
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card contact-card reveal">
+            <strong>Kurzkontakt</strong>
+            <p class="small muted" style="margin:6px 0 0">Makerspace@makerpeople.test</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ANGEBOTE -->
+    <section id="angebote" class="rubrik" aria-labelledby="angebote-title">
+      <div class="section-inner">
+        <div>
+          <h2 id="angebote-title">Angebote</h2>
+          <p class="lead">Workshops und Kurse für Einsteiger und Fortgeschrittene.</p>
+
+          <div class="card-grid" style="margin-top:12px">
+            <article class="card reveal"><h3>Einsteigerkurse</h3><p>Grundlagen 3D-Druck, Elektronik, Holzprojekte.</p></article>
+            <article class="card reveal"><h3>Vertiefung</h3><p>Robotik, CAD-Design, Lasergravur.</p></article>
+            <article class="card reveal"><h3>Zertifikate</h3><p>Makercard nach Abschluss bestimmter Module.</p></article>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card reveal">
+            <h3 class="small">Nächster Workshop</h3>
+            <p class="muted">Termine im Schulkalender.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ÖFFNUNGSZEITEN -->
+    <section id="oeffnungszeiten" class="rubrik" aria-labelledby="oeffnungszeiten-title">
+      <div class="section-inner">
+        <div class="reveal">
+          <h2 id="oeffnungszeiten-title">Öffnungszeiten</h2>
+          <p class="lead italic">Mindestens zwei Nachmittage pro Woche geöffnet.</p>
+        </div>
+
+        <aside class="reveal">
+          <div class="card"><strong>Besuch planen</strong><p class="small muted">Schreib uns eine Mail oder komm vorbei.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="rubrik" aria-labelledby="kontakt-title">
+      <div class="section-inner">
+        <div class="reveal">
+          <h2 id="kontakt-title">Kontakt</h2>
+          <p class="lead">So erreichst du uns</p>
+          <div class="card" style="margin-top:12px">
+            <h3>Schreib uns</h3>
+            <p><strong>Email</strong> <a href="mailto:Makerspace@makerpeople.test">Makerspace@makerpeople.test</a></p>
+          </div>
+        </div>
+
+        <aside class="reveal">
+          <div class="card"><strong>Adresse</strong><p class="small muted">PWG Schule, Makerspace Raum</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>© 2026 Makerspace PWG — Alle Rechte vorbehalten</footer>
+  </main>
+
+  <!-- Fullscreen Modal (Poster) -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Makerspace Poster Dialog">
+    <div class="modal-content" role="document">
+      <!-- Bitte poster.jpg in dasselbe Verzeichnis legen oder Pfad anpassen -->
+      <img id="modalImage" class="modal-img" src="poster.jpg" alt="Makerspace Poster" loading="eager" decoding="async">
+      <button id="modalClose" class="modal-close" aria-label="Schließen">✕</button>
+      <div class="modal-caption">Wir bauen einen Makerspace — hilf mit Werkzeugen oder Materialien.</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Mobile drawer
+      const hamburger = document.getElementById('hamburger');
+      const drawer = document.getElementById('mobileDrawer');
+      const drawerClose = document.getElementById('drawerClose');
+
+      function openDrawer(){
+        drawer.style.display = 'block';
+        drawer.setAttribute('aria-hidden','false');
+        hamburger.setAttribute('aria-expanded','true');
+        const firstLink = drawer.querySelector('a');
+        if(firstLink) firstLink.focus();
+        document.documentElement.style.overflow = 'hidden';
+      }
+      function closeDrawer(){
+        drawer.style.display = 'none';
+        drawer.setAttribute('aria-hidden','true');
+        hamburger.setAttribute('aria-expanded','false');
+        document.documentElement.style.overflow = '';
+        hamburger.focus();
+      }
+      hamburger.addEventListener('click', openDrawer);
+      drawerClose && drawerClose.addEventListener('click', closeDrawer);
+      drawer.addEventListener('click', (e) => { if(e.target === drawer) closeDrawer(); });
+
+      // Navigation links (desktop + mobile)
+      const navLinks = document.querySelectorAll('.nav-link[data-target], .mobile-panel a[data-target]');
+      function setActiveById(id){
+        document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('data-target') === id));
+      }
+      navLinks.forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = a.getAttribute('data-target');
+          const el = document.getElementById(id);
+          if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); setTimeout(()=>el.removeAttribute('tabindex'),800); }
+          if(drawer.style.display === 'block') closeDrawer();
+        });
+      });
+
+      // ScrollSpy
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if(entry.isIntersecting) setActiveById(entry.target.id); });
+      }, {root:null,rootMargin:'-30% 0px -50% 0px',threshold:0});
+      document.querySelectorAll('section.rubrik').forEach(s => spyObserver.observe(s));
+
+      // Reveal animations
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, {root:null,threshold:0.12});
+      revealEls.forEach(el => revealObserver.observe(el));
+
+      // Modal (fullscreen) logic
+      const modal = document.getElementById('modalOverlay');
+      const modalImg = document.getElementById('modalImage');
+      const modalClose = document.getElementById('modalClose');
+      const trigger = document.getElementById('about');
+      const hideTarget = document.getElementById('angebote');
+      let modalVisible = false;
+      let manuallyClosed = false;
+      let lastFocused = null;
+
+      function openModal(){
+        if(manuallyClosed) return;
+        lastFocused = document.activeElement;
+        modal.classList.add('visible');
+        modal.setAttribute('aria-hidden','false');
+        modal.style.display = 'flex';
+        modalVisible = true;
+        modalClose.focus();
+        document.documentElement.style.overflow = 'hidden';
+      }
+      function closeModal(){
+        modal.classList.remove('visible');
+        modal.setAttribute('aria-hidden','true');
+        modal.style.display = 'none';
+        modalVisible = false;
+        document.documentElement.style.overflow = '';
+        if(lastFocused) lastFocused.focus();
+      }
+
+      if(trigger){
+        const tObs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if(e.isIntersecting && e.intersectionRatio > 0.25){
+              openModal();
+            } else {
+              if(e.boundingClientRect.top > 0) closeModal();
+            }
+          });
+        }, {root:null,threshold:[0.25]});
+        tObs.observe(trigger);
+      }
+      if(hideTarget){
+        const hObs = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if(e.isIntersecting && e.intersectionRatio > 0.25) closeModal(); });
+        }, {root:null,threshold:[0.25]});
+        hObs.observe(hideTarget);
+      }
+
+      modalClose.addEventListener('click', () => { closeModal(); manuallyClosed = true; });
+      document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && modalVisible){ closeModal(); manuallyClosed = true; } });
+      modal.addEventListener('click', (e) => { if(e.target === modal) { closeModal(); manuallyClosed = true; } });
+
+      modalImg.addEventListener('error', () => {
+        console.warn('Poster konnte nicht geladen werden. Prüfe poster.jpg Pfad/Name.');
+        closeModal();
+      });
+
+      // On load: respect hash
+      window.addEventListener('load', () => {
+        if(location.hash){
+          const id = location.hash.replace('#','');
+          const el = document.getElementById(id);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
